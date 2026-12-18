@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe8f0">
+<title>For Julia ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap');
+:root{--pink:#ff8fb1;--deep:#d94f83;--ink:#75445a;--cream:#fff8fb;--rose:#ffe8f0;--shadow:0 18px 50px #d77b9a25}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#fff7fa,#ffeaf1 55%,#fff3f7);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #bd4c7d;outline-offset:3px}
+#heartField{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.float-heart{position:absolute;pointer-events:auto;border:0;background:none;padding:5px;color:#f58eae;opacity:.65;filter:drop-shadow(0 3px 5px #e98bad35);animation:drift var(--duration) ease-in-out infinite alternate;transition:transform .2s,color .2s;touch-action:manipulation}.float-heart:hover{transform:scale(1.5) rotate(12deg);color:#e94e89}.float-heart:active{transform:scale(1.9)}@keyframes drift{from{translate:0 0;rotate:-12deg}to{translate:14px -25px;rotate:14deg}}
+.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,48px)}.brand{font-family:Pacifico,cursive;color:var(--deep);font-size:1.45rem}.menu-wrap{position:relative}.menu-btn,.soft-btn{border:1px solid #f6c6d6;background:#ffffffc9;color:var(--deep);border-radius:999px;padding:10px 16px;box-shadow:0 5px 18px #d77b9a12}.menu-panel{display:none;position:absolute;right:0;top:48px;background:#fff;border:1px solid #f7cbd9;border-radius:18px;padding:10px;width:210px;box-shadow:var(--shadow)}.menu-panel.open{display:grid;gap:7px}.menu-panel button{border:0;background:#fff4f8;color:var(--ink);padding:11px;border-radius:12px;text-align:left}.menu-panel button:hover{background:#ffe3ed}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:12px 18px 60px}.hero{text-align:center;margin:18px auto 24px}.eyebrow{color:#d8799b;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;font-weight:700}.hero h1{font-family:Pacifico,cursive;color:var(--deep);font-size:clamp(2.3rem,7vw,4.4rem);font-weight:400;margin:8px 0}.hero p{margin:0;color:#a66c83}.tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:24px auto}.tab{border:1px solid #f3c5d5;background:#ffffffb8;color:#a75b79;border-radius:999px;padding:11px 17px;font-weight:700;transition:.2s}.tab.active,.tab:hover{background:var(--pink);color:white;border-color:var(--pink);box-shadow:0 7px 20px #f58eae45}
+.panel{display:none;animation:appear .35s ease}.panel.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.paper{position:relative;background:#fffdfd;border:1px solid #f8d6e1;border-radius:28px;padding:clamp(22px,5vw,48px);box-shadow:var(--shadow);max-width:740px;margin:0 auto;text-align:center}.paper:before{content:"♡";position:absolute;top:14px;right:20px;color:#ffc0d2;font-size:1.7rem}.paper h2,.section-title{font-family:Pacifico,cursive;font-weight:400;color:var(--deep);font-size:2rem;margin:0 0 14px}.letter-copy{white-space:pre-wrap;line-height:1.95;text-align:left;color:#80566a;font-size:1.04rem;min-height:180px}.hint{font-size:.82rem;color:#bd8b9e;margin-top:18px}
+.cute-intro{text-align:center;margin:0 0 18px}.cute-stage{min-height:330px;position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(145deg,#fffafd,#ffeaf2);border:1px dashed #f1b9cd}.cute-item{position:absolute;border:0;background:#ffffffc9;border-radius:22px;padding:12px 14px;box-shadow:0 8px 20px #d77b9a1b;font-size:clamp(2rem,5vw,3rem);transition:transform .2s;touch-action:manipulation}.cute-item:hover{transform:scale(1.14) rotate(-5deg)}.cute-item span{display:block;font-size:.68rem;color:#b26c88;font-weight:700}.cute-note{font-size:.9rem;color:#aa7890;margin:14px 0 0}
+.mood-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}.mood-btn{border:1px solid #f3c5d5;background:#fff7fa;color:#a45173;padding:17px 12px;border-radius:18px;font-weight:700;box-shadow:0 7px 18px #d77b9a12}.mood-btn:hover{background:#ffe3ed;transform:translateY(-2px)}.mood-content{display:none;text-align:left;background:#fff8fb;border-radius:18px;padding:20px;line-height:1.85;white-space:pre-wrap;border:1px solid #f6d3df}.mood-content.show{display:block}.mood-content h3{font-family:Pacifico,cursive;color:var(--deep);font-size:1.5rem;margin:0 0 8px;font-weight:400}
+.secret-gate{max-width:450px;margin:25px auto;text-align:center}.secret-gate input{width:100%;padding:14px;border:1px solid #f1bfd0;border-radius:14px;background:#fff;font-size:1rem;text-align:center;letter-spacing:.2em;color:var(--ink);outline:none}.secret-gate button,.action-btn{border:0;border-radius:999px;background:var(--pink);color:white;padding:12px 22px;font-weight:700;margin-top:12px;box-shadow:0 8px 18px #f58eae45}.secret-gate button:hover,.action-btn:hover{background:var(--deep)}.error{color:#cf4f79;min-height:22px;font-size:.9rem}.quiz{max-width:680px;margin:0 auto}.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.exit-btn,.back-btn{border:1px solid #f2c4d3;border-radius:999px;background:white;color:#a75b79;padding:9px 14px}.question{font-size:1.45rem;color:var(--deep);font-weight:700;margin:12px 0 18px}.choices{display:grid;gap:10px}.choice{border:1px solid #f2c7d6;background:#fff8fb;color:#805268;padding:13px 15px;border-radius:15px;text-align:left;line-height:1.5}.choice:hover{background:#ffe7ef;border-color:#ed9fba}.feedback{min-height:54px;color:#c34e79;font-weight:700;margin:14px 0 0;line-height:1.6}.finish h2{font-family:Pacifico,cursive;font-size:clamp(2.8rem,8vw,4.5rem);color:var(--deep);font-weight:400;margin:8px 0}.finish .goodgirl{font-family:Pacifico,cursive;font-size:1.8rem;color:#bd7090}.answers{background:#fff7fa;border:1px solid #f5d1dd;border-radius:18px;padding:18px;text-align:left;line-height:1.8;margin:22px 0;white-space:pre-wrap}.sendline{font-weight:700;color:#a34c70}.footer{text-align:center;color:#c28ba0;font-size:.8rem;margin-top:32px}
+@media(max-width:540px){.topbar{padding:14px}.mood-grid{gap:9px}.mood-btn{padding:15px 8px}.paper{border-radius:22px}.cute-stage{min-height:360px}.cute-item{padding:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="heartField" aria-label="Floating hearts"></div>
+<header class="topbar">
+  <div class="brand">for julia ♡</div>
+  <div class="menu-wrap">
+    <button class="menu-btn" id="menuToggle" aria-expanded="false">☰ Menu</button>
+    <div class="menu-panel" id="menuPanel">
+      <button data-tab="letter">💌 Your letter</button>
+      <button data-tab="cute">🐰 Bunny, kitty & hearts</button>
+      <button data-tab="moods">🌷 Open when...</button>
+      <button id="secretOpen">🔒 secret</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Hi, Julia ♡</h1>
+    <p>Made with a whole lot of love, just for you.</p>
+  </section>
+  <nav class="tabs" aria-label="Main tabs">
+    <button class="tab active" data-tab="letter">💌 cute paragraph</button>
+    <button class="tab" data-tab="cute">🐰 Cute things</button>
+    <button class="tab" data-tab="moods">🌷 Open when...</button>
+  </nav>
+
+  <section class="panel active" id="letter">
+    <div class="paper">
+      <h2>To my favourite girl</h2>
+      <div class="letter-copy" id="letterText">YOUR LETTER GOES HERE ♡
+
+Open index.html in VS Code and replace this text with your own paragraph. Keep the quotation marks in the JavaScript version only if you edit the LETTER_TEXT variable below.</div>
+      <div class="hint">a little love note, just for you ♡</div>
+    </div>
+  </section>
+
+  <section class="panel" id="cute">
+    <div class="cute-intro"><h2 class="section-title">cute stuff just like you baby</h2><p>Tap them And tap the floating hearts too. ♡</p></div>
+    <div class="cute-stage" id="cuteStage" aria-label="Cute animals and hearts">
+      <button class="cute-item" style="left:9%;top:12%" data-sound="bunny" aria-label="Bunny">🐰<span>boop me!</span></button>
+      <button class="cute-item" style="left:40%;top:8%" data-sound="cat" aria-label="Cat">🐱<span>meow?</span></button>
+      <button class="cute-item" style="right:9%;top:17%" data-sound="heart" aria-label="Heart">💗<span>love!</span></button>
+      <button class="cute-item" style="left:18%;top:58%" data-sound="cat" aria-label="Cat">🐈<span>kitty!</span></button>
+      <button class="cute-item" style="left:48%;top:48%" data-sound="bunny" aria-label="Bunny">🐇<span>hop hop</span></button>
+      <button class="cute-item" style="right:12%;top:62%" data-sound="heart" aria-label="Heart">💕<span>mwah</span></button>
+      <button class="cute-item" style="left:70%;top:42%" data-sound="cat" aria-label="Cat">😺<span>pspsps</span></button>
+      <button class="cute-item" style="left:5%;top:37%" data-sound="heart" aria-label="Heart">💞<span>for you</span></button>
+      <button class="cute-item" style="right:35%;bottom:5%" data-sound="bunny" aria-label="Bunny">🐰<span>tiny bun</span></button>
+    </div>
+    <p class="cute-note">♡ Tip: the hearts floating behind the page are clickable too. Your phone may give a tiny vibration!</p>
+  </section>
+
+  <section class="panel" id="moods">
+    <div class="paper">
+      <h2>Open when...</h2>
+      <p>Whatever you're feeling, there's a little message waiting for you.</p>
+      <div class="mood-grid">
+        <button class="mood-btn" data-mood="sad">☁️ When you're sad</button>
+        <button class="mood-btn" data-mood="happy">☀️ When you're happy</button>
+        <button class="mood-btn" data-mood="crying">🫂 When you're crying</button>
+        <button class="mood-btn" data-mood="mad">🌧️ When you're mad</button>
+      </div>
+      <div class="mood-content" id="moodContent"><h3 id="moodTitle"></h3><div id="moodText"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="secret">
+    <div class="paper secret-gate" id="secretGate">
+      <h2>A secret for you...</h2>
+      <p>Only my favourite girl knows the password. ♡</p>
+      <input id="secretPassword" type="password" inputmode="numeric" placeholder="Enter the secret password" aria-label="Secret password">
+      <button id="unlockBtn">Unlock ♡</button>
+      <div class="error" id="gateError" aria-live="polite"></div>
+    </div>
+    <div class="quiz" id="quiz" hidden>
+      <div class="quiz-top"><span class="eyebrow" id="progress">question 1 of 4</span><button class="exit-btn" id="exitQuiz">✕ Exit</button></div>
+      <div class="paper" id="questionCard">
+        <div class="question" id="questionText"></div>
+        <div class="choices" id="choices"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <button class="back-btn" id="backQuestion" hidden>← Go back to the last question</button>
+      </div>
+      <div class="paper finish" id="finish" hidden>
+        <h2>goodjob baby</h2>
+        <div class="goodgirl">youre a Good girl</div>
+        <div class="answers" id="chosenAnswers"></div>
+        <div class="sendline">now send these to your boyfriend ♡</div>
+        <button class="action-btn" id="copyAnswers">Copy my answers 💗</button>
+        <button class="back-btn" id="editAnswers">← Go back to the last question</button>
+      </div>
+    </div>
+  </section>
+  <div class="footer">made for julia, with love ♡</div>
+</main>
+
+<script>
+// ============================================================
+// PERSONALISE YOUR WEBSITE HERE
+// Replace the text between the backticks with your own messages.
+// Keep the backticks ` on both ends of each message.
+// ============================================================
+const LETTER_TEXT = `YOUR PARAGRAPH GOES HERE.
+Click this text in the code and replace it with the paragraph you want Julia to read.`;
+
+const MOOD_MESSAGES = {
+  sad: `WRITE YOUR "OPEN WHEN YOU'RE SAD" MESSAGE HERE.`,
+  happy: `WRITE YOUR "OPEN WHEN YOU'RE HAPPY" MESSAGE HERE.`,
+  crying: `WRITE YOUR "OPEN WHEN YOU'RE CRYING" MESSAGE HERE.`,
+  mad: `WRITE YOUR "OPEN WHEN YOU'RE MAD" MESSAGE HERE.`
+};
+// ============================================================
+
+document.getElementById('letterText').textContent = LETTER_TEXT;
+const menuToggle=document.getElementById('menuToggle'), menuPanel=document.getElementById('menuPanel');
+menuToggle.addEventListener('click',()=>{const open=menuPanel.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  menuPanel.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.getElementById('secretOpen').addEventListener('click',()=>{showTab('secret');document.getElementById('secretPassword').focus();});
+
+// Floating hearts: tap/click to pop and give a small phone vibration where supported.
+const heartField=document.getElementById('heartField');
+const heartGlyphs=['♡','♥','💕','💗','💖','ღ'];
+for(let i=0;i<27;i++){
+  const h=document.createElement('button');h.className='float-heart';h.type='button';h.textContent=heartGlyphs[i%heartGlyphs.length];
+  h.style.left=(Math.random()*96)+'%';h.style.top=(Math.random()*94)+'%';h.style.fontSize=(15+Math.random()*20)+'px';h.style.setProperty('--duration',(3+Math.random()*5)+'s');h.style.animationDelay=(-Math.random()*5)+'s';h.setAttribute('aria-label','Floating heart');
+  h.addEventListener('click',()=>{if(navigator.vibrate)navigator.vibrate(35);h.animate([{transform:'scale(1)'},{transform:'scale(2.1) rotate(20deg)',opacity:0}],{duration:260});setTimeout(()=>{h.style.left=(Math.random()*96)+'%';h.style.top=(Math.random()*94)+'%';h.style.opacity='.65';},270);});
+  heartField.appendChild(h);
+}
+
+// Real animal recordings for the cat and bunny.
+// The heart keeps its original little two-note sound.
+const catMeow = new Audio('https://upload.wikimedia.org/wikipedia/commons/transcoded/6/62/Meow.ogg/Meow.ogg.mp3');
+const bunnySound = new Audio('https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/Laut%C3%A4u%C3%9Ferung_Kaninchen.flac/Laut%C3%A4u%C3%9Ferung_Kaninchen.flac.mp3');
+catMeow.preload = 'auto';
+bunnySound.preload = 'auto';
+catMeow.load();
+bunnySound.load();
+
+function playAnimalSound(audio) {
+  audio.pause();
+  try { audio.currentTime = 0; } catch (error) {}
+  const playback = audio.play();
+  if (playback && typeof playback.catch === 'function') {
+    playback.catch(() => {
+      // Retry after explicitly reloading the browser-friendly MP3 source.
+      audio.load();
+      audio.play().catch(error => console.warn('Animal sound could not be played:', error));
+    });
+  }
+}
+let audioCtx;
+function tone(freq,start,duration,type='sine',volume=.07){
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime+start);
+  gain.gain.setValueAtTime(.001,audioCtx.currentTime+start);gain.gain.exponentialRampToValueAtTime(volume,audioCtx.currentTime+start+.02);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+start+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(audioCtx.currentTime+start);osc.stop(audioCtx.currentTime+start+duration+.03);
+}
+function playCuteSound(kind){
+  if(kind==='cat'){
+    playAnimalSound(catMeow);
+  } else if(kind==='bunny'){
+    playAnimalSound(bunnySound);
+    // Keep the bunny sound short and cute instead of playing the entire recording.
+    window.setTimeout(()=>{bunnySound.pause();bunnySound.currentTime=0;},2600);
+  } else {
+    tone(660,0,.1);tone(880,.12,.15);
+  }
+}
+document.querySelectorAll('.cute-item').forEach(b=>b.addEventListener('click',()=>{playCuteSound(b.dataset.sound);if(navigator.vibrate)navigator.vibrate(22);}));
+document.querySelectorAll('.mood-btn').forEach(b=>b.addEventListener('click',()=>{
+  const key=b.dataset.mood, names={sad:"When you're sad ♡",happy:"When you're happy ♡",crying:"When you're crying ♡",mad:"When you're mad ♡"};
+  document.getElementById('moodTitle').textContent=names[key];document.getElementById('moodText').textContent=MOOD_MESSAGES[key];document.getElementById('moodContent').classList.add('show');
+}));
+
+// Secret quiz: each question unlocks only after a correct answer.
+const questions=[
+ {q:"who do you love?",choices:["1- you baby.","2- my boyfriend.","3- my slut.","4- my super amazing boyfriend.","5- daddy.","6- my dumbass boy."],wrong:[2,5],messages:["no you stupid ass girl","no, shut it and choose something better"]},
+ {q:"do you think your boyfriend loves you?",choices:["1- yes my boyfriend loves me.","2- no he doesnt love me.","3- yes he loves me because im very cute, beautiful and perfect.","4- no.","5- yes he loves his mommy."],wrong:[1,3],messages:["no baby i love my angel so much you know that so choose number 3.","no you stupid girl you know i love you so choose something better tbh js choose number 3 baby."]},
+ {q:"how much do you love me baby?",choices:["1- i love my boyfriend so much.","2- i love my super handsome loving smart boy so much.","3- i hate my boyfriend because hes terrible and ass.","4- i dont even love you i hate you so bad.","5- i love you so much daddy mwah.","6- no i hate my boyfriend so bad i even got the pirate shop token without him."],wrong:[2,3,5],messages:["i knew it you hate me so bad","i hope you fall on ur ass and it hurts so bad"]},
+ {q:"mwahhhhh",choices:["1- mwah mwah mwah.","2- MWAHHHHHHHHHHHHHHHH.","3- no mwahs for you."],wrong:[2],messages:["i need a kiss from you"]}
+];
+let current=0,answers=[];
+const gate=document.getElementById('secretGate'),quiz=document.getElementById('quiz'),finish=document.getElementById('finish');
+function startQuiz(){gate.hidden=true;quiz.hidden=false;current=0;answers=[];renderQuestion();}
+function renderQuestion(){
+  finish.hidden=true;document.getElementById('questionCard').hidden=false;
+  const q=questions[current];document.getElementById('progress').textContent=`question ${current+1} of ${questions.length}`;
+  document.getElementById('questionText').textContent=q.q;
+  document.getElementById('feedback').textContent='';
+  const choices=document.getElementById('choices');choices.innerHTML='';
+  q.choices.forEach((choice,index)=>{const b=document.createElement('button');b.className='choice';b.textContent=choice;b.addEventListener('click',()=>choose(index));choices.appendChild(b);});
+  document.getElementById('backQuestion').hidden=current===0;
+}
+function choose(index){
+  const q=questions[current],feedback=document.getElementById('feedback');
+  if(q.wrong.includes(index)){
+    feedback.textContent=q.messages[Math.floor(Math.random()*q.messages.length)];
+    if(navigator.vibrate)navigator.vibrate([35,40,35]);return;
+  }
+  answers[current]=q.choices[index];
+  if(current<questions.length-1){current++;renderQuestion();}
+  else showFinish();
+}
+function goBack(){
+  if(current>0){current--;answers=answers.slice(0,current+1);renderQuestion();}
+  else {showTab('letter');quiz.hidden=true;gate.hidden=false;}
+}
+function showFinish(){
+  document.getElementById('questionCard').hidden=true;finish.hidden=false;
+  document.getElementById('chosenAnswers').textContent=questions.map((q,i)=>q.q+'\n'+answers[i]).join('\n\n');
+}
+document.getElementById('unlockBtn').addEventListener('click',()=>{
+  if(document.getElementById('secretPassword').value==='5544'){document.getElementById('gateError').textContent='';startQuiz();}
+  else document.getElementById('gateError').textContent='Hmm... thats not the password, baby ♡';
+});
+document.getElementById('secretPassword').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlockBtn').click();});
+document.getElementById('exitQuiz').addEventListener('click',()=>{quiz.hidden=true;gate.hidden=false;document.getElementById('secretPassword').value='';document.getElementById('gateError').textContent='';showTab('letter');});
+document.getElementById('backQuestion').addEventListener('click',goBack);
+document.getElementById('editAnswers').addEventListener('click',()=>{current=questions.length-1;answers=answers.slice(0,questions.length-1);renderQuestion();});
+document.getElementById('copyAnswers').addEventListener('click',async()=>{
+  const text=questions.map((q,i)=>q.q+'\n'+answers[i]).join('\n\n');
+  try{await navigator.clipboard.writeText(text);document.getElementById('copyAnswers').textContent='Copied! Send it to your boyfriend ♡';}
+  catch{document.getElementById('copyAnswers').textContent='Select and copy the answers above ♡';}
+});
+</script>
+</body>
+</html>
